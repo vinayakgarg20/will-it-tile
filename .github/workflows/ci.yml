@@ -40,7 +40,7 @@ jobs:
           create-args: >-
             nodejs=22 python=3.12 pip
             libvips openslide
-            bioformats2raw raw2ometiff
+            bioformats2raw raw2ometiff blosc
       - run: pip install ngff-zarr
       - run: npm ci
       - run: npm run try-commands

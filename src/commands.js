@@ -20,7 +20,7 @@ export function convertCommands(kind, name, array = {}) {
       title: 'Make a pyramidal OME-TIFF',
       opensIn: 'Avivator and other Viv viewers',
       tool: 'bioformats2raw and raw2ometiff',
-      install: 'conda install -c ome bioformats2raw raw2ometiff',
+      install: 'conda install -c conda-forge -c ome bioformats2raw raw2ometiff blosc',
       lines: [
         FIND_BLOSC,
         `bioformats2raw ${quote(input)} ${quote(`${out}.zarr`)}`,
@@ -32,7 +32,7 @@ export function convertCommands(kind, name, array = {}) {
       title: 'Make an OME-Zarr',
       opensIn: 'Avivator and vizarr',
       tool: 'bioformats2raw',
-      install: 'conda install -c ome bioformats2raw',
+      install: 'conda install -c conda-forge -c ome bioformats2raw blosc',
       lines: [FIND_BLOSC, `bioformats2raw ${quote(input)} ${quote(`${out}.zarr`)}`],
       note: 'The first line helps Java find a library that conda installed. In vizarr, add /0 to the end of the address to open the first image.',
     };
