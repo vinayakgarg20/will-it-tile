@@ -43,9 +43,10 @@ else is taken for Zarr. So an OME-TIFF named `slide.tif` loses its pyramid.
 
 ## vizarr
 
-Tried on the hosted page. OME-Zarr 0.4 and 0.5 both open. Read from the source
-only: plates are supported, `jpeg2k` chunks have a decoder, and the outer folder
-that bioformats2raw writes is sent to the OME-NGFF validator instead of being opened.
+Tried on the hosted page. OME-Zarr 0.4 and 0.5 both open. The outer folder that
+bioformats2raw writes (`wrapper.zarr`) gives "Please open in ome-ngff-validator",
+and opens with `/0` added. Avivator opens the outer folder as it is. Read from the
+source only: plates are supported, and `jpeg2k` chunks have a decoder.
 
 ## No pyramid
 
