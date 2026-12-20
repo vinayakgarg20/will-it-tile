@@ -22,18 +22,19 @@ export function convertCommands(kind, name, array = {}) {
       tool: 'bioformats2raw and raw2ometiff',
       install: 'conda install -c ome bioformats2raw raw2ometiff',
       lines: [
+        FIND_BLOSC,
         `bioformats2raw ${quote(input)} ${quote(`${out}.zarr`)}`,
         `raw2ometiff ${quote(`${out}.zarr`)} ${quote(`${out}-web.ome.tif`)}`,
       ],
-      note: 'The .zarr folder from the first step can be deleted afterwards.',
+      note: 'The first line helps Java find a library that conda installed. The .zarr folder can be deleted afterwards.',
     };
     case 'zarr': return {
       title: 'Make an OME-Zarr',
       opensIn: 'Avivator and vizarr',
       tool: 'bioformats2raw',
       install: 'conda install -c ome bioformats2raw',
-      lines: [`bioformats2raw ${quote(input)} ${quote(`${out}.zarr`)}`],
-      note: 'In vizarr, add /0 to the end of the address to open the first image.',
+      lines: [FIND_BLOSC, `bioformats2raw ${quote(input)} ${quote(`${out}.zarr`)}`],
+      note: 'The first line helps Java find a library that conda installed. In vizarr, add /0 to the end of the address to open the first image.',
     };
     case 'ngff': return {
       title: 'Write it again as OME-Zarr, with a pyramid',
@@ -71,6 +72,9 @@ image = nz.to_ngff_image(
 pyramid = nz.to_multiscales(image, [${factors.join(', ')}])
 nz.to_ngff_zarr(${JSON.stringify(output)}, pyramid)`;
 }
+
+// Both tools load blosc through Java, which doesn't look inside a conda environment.
+const FIND_BLOSC = 'export JAVA_OPTS="-Djna.library.path=$CONDA_PREFIX/lib"';
 
 /** openslideload returns RGBA, which JPEG can't hold. Plain TIFFs load as RGB already. */
 const needsRgb = (name) => /\.(svs|ndpi|scn|bif|mrxs|vms|vmu)$/i.test(name);

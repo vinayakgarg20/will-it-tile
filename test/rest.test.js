@@ -37,7 +37,7 @@ test('awkward file names survive the shell', () => {
   assert.equal(words[2], `${name}[rgb]`);
   assert.equal(words[3], "it's $HOME; a `test`-web.tif");
   for (const kind of ['ome', 'zarr']) {
-    assert.ok(shellWords(convertCommands(kind, name).lines[0]).includes(name), kind);
+    assert.ok(shellWords(convertCommands(kind, name).lines[1]).includes(name), kind);
   }
   assert.ok(shellWords(curlCheck("https://x.example/a'b?c=1&d=2")).includes("https://x.example/a'b?c=1&d=2"));
 });

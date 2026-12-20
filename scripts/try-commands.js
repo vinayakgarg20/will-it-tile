@@ -37,10 +37,9 @@ for (const kind of kinds.length ? kinds : Object.keys(CASES)) {
   try {
     await cp(join(repo, source), join(work, name), { recursive: true });
     const { lines, interpreter = 'sh' } = convertCommands(kind, name, kind === 'ngff' ? { shape: [1, 3, 1, 4096, 4096] } /* asks for three levels */ : undefined);
-    for (const line of lines) {
-      console.log(`$ ${line}`);
-      execFileSync(interpreter, ['-c', line], { cwd: work, stdio: ['ignore', 'ignore', 'inherit'] });
-    }
+    const block = lines.join('\n');
+    console.log(block);
+    execFileSync(interpreter, [...(interpreter === 'sh' ? ['-e'] : []), '-c', block], { cwd: work, stdio: ['ignore', 'ignore', 'inherit'] });
     const result = /\.zarr$/.test(output)
       ? await checkUrl(`http://localhost/${encodeURIComponent(output)}`, { fetch: folder(work) })
       : await checkFile(new File([await openAsBlob(join(work, output))], output));
