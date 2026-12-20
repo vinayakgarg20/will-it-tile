@@ -73,7 +73,7 @@ function judgeOsd(report, codec) {
     return partly(v, `It draws one image at a time and can't blend the ${report.channelCount} channels.`);
   }
   if (report.overlappingTiles) {
-    return partly(v, 'It opens, but this scanner\'s tiles overlap and only slide-aware readers line them up, so expect visible seams.');
+    return partly(v, 'This scanner\'s tiles overlap and only slide-aware readers line them up, so expect visible seams.');
   }
   const drift = report.levels.some((l) => Math.abs((l.width / l.height) / (base.width / base.height) - 1) > 0.015);
   if (drift) return partly(v, 'The levels have slightly different proportions, so some are left out and it may load slowly.');
@@ -179,12 +179,12 @@ export function judgeFile(report, { name, other }) {
 const RANK = ['yes', 'decoder', 'partly', 'no'];
 
 function finish(viewers, report, main) {
-  const best = viewers.reduce((a, b) => (RANK.indexOf(b.answer) < RANK.indexOf(a.answer) ? b : a));
-  const reason = best.answer === 'yes' || best.answer === main.answer ? best : main;
+  // On a tie, the viewer made for this kind of file is the one to talk about.
+  const best = viewers.reduce((a, b) => (RANK.indexOf(b.answer) < RANK.indexOf(a.answer) ? b : a), main);
   return {
     answer: best.answer,
     headline: HEADLINES[best.answer],
-    reason: reason.why,
+    reason: best.why.replace(/^It /, `${VIEWERS[best.viewer].name} `), // the headline has no viewer beside it
     bestViewer: best.viewer,
     viewers,
     fix: best.answer === 'yes' ? undefined : fixFor(report, best),

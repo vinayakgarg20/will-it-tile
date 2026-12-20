@@ -44,6 +44,7 @@ test('levels that shrink by four are called out for Viv', async () => {
   const viv = result.file.viewers.find((v) => v.viewer === 'viv');
   assert.equal(viv.answer, 'partly');
   assert.match(viv.why, /1, 4, 16/);
+  assert.match(result.file.reason, /^Avivator assumes each level is half/);
 });
 
 test('Zstandard needs a newer geotiff.js than the viewers ship', async () => {
