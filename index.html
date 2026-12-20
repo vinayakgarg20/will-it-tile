@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Will it tile? Check if a slide opens in the browser</title>
+<meta name="description" content="Paste a microscopy slide's address or pick a file. See whether a browser viewer can open it, why not, and what to do about it. Nothing is uploaded.">
+<meta property="og:title" content="Will it tile?">
+<meta property="og:description" content="Find out why a microscopy slide won't open in a browser viewer, and how to fix it.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%238a2f6b' d='M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1z'/%3E%3Cpath fill='%23d9a3c4' d='M9 9h6v6H9z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Will it tile?</h1>
+  <p>Check whether a microscopy slide opens in a browser viewer. If it won't, find out why and how to fix it.</p>
+</header>
+
+<main>
+  <form id="form" class="drop">
+    <label for="url">Address of the slide</label>
+    <div class="row">
+      <input id="url" name="url" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://example.org/slide.svs or …/image.ome.zarr">
+      <button type="submit">Check</button>
+    </div>
+    <p class="or"><label class="pick"><input id="file" type="file"><span>Choose a file</span></label> or drop one anywhere on this page. Files stay on your computer.</p>
+  </form>
+
+  <p class="examples">Try one: <span id="examples"></span></p>
+
+  <div id="status" role="status" aria-live="polite"></div>
+  <article id="result" hidden></article>
+</main>
+
+<footer>
+  <p>Reads SVS, NDPI, SCN, BIF, OME-TIFF and other TIFFs, and OME-Zarr by address. Other formats are named, not read. <a href="https://github.com/vinayakgarg20/will-it-tile">Source and rules on GitHub</a></p>
+</footer>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

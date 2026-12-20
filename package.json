@@ -1,0 +1,31 @@
+{
+  "name": "will-it-tile",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Check whether a microscopy slide opens in a browser viewer, and what to do if it doesn't",
+  "license": "MIT",
+  "author": "Vinayak Garg",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vinayakgarg20/will-it-tile.git"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "node --test test/*.test.js",
+    "report": "node scripts/report.js",
+    "try-commands": "node scripts/try-commands.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "geotiff": "^3.0.5",
+    "geotiff-jpeg2000": "^0.2.0",
+    "zarrita": "^0.7.7"
+  },
+  "devDependencies": {
+    "vite": "^5.4.21"
+  }
+}
